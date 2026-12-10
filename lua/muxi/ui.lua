@@ -93,7 +93,7 @@ function M.qf()
       return {
         filename = mark.file,
         lnum = mark.pos[1],
-        col = mark.pos[2],
+        col = mark.pos[2] + 1,
         text = key,
         user_data = key,
       }

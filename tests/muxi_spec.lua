@@ -55,6 +55,25 @@ test("adds a mark, persists it, and renders its sign", function()
   assert_eq(vim.trim(mark[4].sign_text), "a")
 end)
 
+test("quickfix jumps to the saved byte column", function()
+  local env = t.new_project()
+  local muxi = t.setup_muxi(env)
+  local pos = { 2, 2 }
+
+  t.edit_file("alpha.txt", { "one", "éclair", "three" })
+  vim.api.nvim_win_set_cursor(0, pos)
+
+  assert(muxi.add("a"))
+  t.wait_for(function()
+    return muxi.marks.a ~= nil
+  end, "mark was not added")
+
+  vim.cmd.Muxi("qf")
+  vim.cmd.cc(1)
+
+  assert_eq(vim.api.nvim_win_get_cursor(0), pos)
+end)
+
 test("deletes a mark from storage and clears its sign", function()
   local env = t.new_project()
   local muxi = t.setup_muxi(env)
